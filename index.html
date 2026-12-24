@@ -74,27 +74,17 @@ header{
 
 }
 
-.brand{
-
- display:flex;align-items:center;gap:12px;
-
- font-weight:900;letter-spacing:.7px
-
-}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.7px}
 
 .brand img{
 
- width:49px;height:49px;object-fit:contain;
-
- border-radius:8px
+ width:49px;height:49px;object-fit:contain;border-radius:8px
 
 }
 
 .brand small{
 
- display:block;color:var(--muted);
-
- font-size:9px;letter-spacing:2px
+ display:block;color:var(--muted);font-size:9px;letter-spacing:2px
 
 }
 
@@ -110,11 +100,7 @@ nav button{
 
 }
 
-nav button:hover,nav button.active{
-
- background:var(--panel2);color:white
-
-}
+nav button:hover,nav button.active{background:var(--panel2);color:white}
 
 .menu-toggle{
 
@@ -122,7 +108,7 @@ nav button:hover,nav button.active{
 
  border:1px solid var(--line);color:white;
 
- border-radius:8px;padding:8px 12px
+ border-radius:8px;padding:8px 12px;cursor:pointer
 
 }
 
@@ -144,31 +130,25 @@ nav button:hover,nav button.active{
 
  width:min(220px,55%);height:100px;
 
- object-fit:contain;object-position:left center;
-
- margin-bottom:10px
+ object-fit:contain;object-position:left center;margin-bottom:10px
 
 }
 
 .eyebrow{
 
- color:var(--cyan);font-size:11px;
+ color:var(--cyan);font-size:11px;font-weight:900;
 
- font-weight:900;letter-spacing:2.2px;
-
- text-transform:uppercase
+ letter-spacing:2.2px;text-transform:uppercase
 
 }
 
 h1{
 
- font-size:clamp(38px,7vw,76px);
+ font-size:clamp(38px,7vw,76px);line-height:.98;
 
- line-height:.98;letter-spacing:-2.5px;
+ letter-spacing:-2.5px;margin:13px 0 18px;
 
- margin:13px 0 18px;text-transform:uppercase;
-
- max-width:780px
+ text-transform:uppercase;max-width:780px
 
 }
 
@@ -192,19 +172,11 @@ h1 span{color:var(--blue)}
 
 .btn:hover{filter:brightness(1.15)}
 
-.stats{
-
- display:grid;grid-template-columns:repeat(4,1fr);
-
- gap:12px;margin-top:35px
-
-}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}
 
 .stat{
 
- background:rgba(14,32,53,.9);
-
- border:1px solid var(--line);
+ background:rgba(14,32,53,.9);border:1px solid var(--line);
 
  padding:15px;border-radius:9px
 
@@ -264,13 +236,7 @@ main{padding:36px 0 65px}
 
 }
 
-.next-race{
-
- display:grid;grid-template-columns:1.3fr 1fr;
-
- gap:15px;margin:24px 0
-
-}
+.next-race{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin:24px 0}
 
 .feature{
 
@@ -292,9 +258,7 @@ main{padding:36px 0 65px}
 
  gap:12px;background:var(--panel);
 
- border:1px solid var(--line);border-radius:8px;
-
- padding:12px 14px
+ border:1px solid var(--line);border-radius:8px;padding:12px 14px
 
 }
 
@@ -348,9 +312,7 @@ tr:last-child td{border-bottom:0}
 
  border:1px dashed #31577a;background:#0b1b2d;
 
- border-radius:9px;padding:15px;color:var(--muted);
-
- font-size:13px
+ border-radius:9px;padding:15px;color:var(--muted);font-size:13px
 
 }
 
@@ -362,13 +324,7 @@ footer{
 
 }
 
-.footer-inner{
-
- display:flex;justify-content:space-between;
-
- gap:15px;flex-wrap:wrap
-
-}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 
 @media(max-width:760px){
 
@@ -380,9 +336,7 @@ footer{
 
   display:none;position:absolute;left:0;right:0;top:64px;
 
-  background:#09182a;border-bottom:1px solid var(--line);
-
-  padding:10px 4%
+  background:#09182a;border-bottom:1px solid var(--line);padding:10px 4%
 
  }
 
@@ -458,7 +412,7 @@ footer{
 
  <div class="wrap">
 
-  <img class="hero-brand" src="https://cdn.discordapp.com/attachments/1228138310300598292/1585692513702781103/Untitled291_20261203144200.png?ex=6b2e96bc&is=6b2d453c&hm=b767318e4b05748cbef832d53aaead65f66580b88db846c006820cd93a8509f6" alt="Thunderline logo">
+  <img class="hero-brand" src="https://cdn.discordapp.com/attachments/1585038908985704619/1585713963415502939/BC63A231-90D4-4141-AFAC-716B33B4FE52.png?ex=6b2eaab6&is=6b2d5936&hm=16fe9ec8d38ef0c06e558795f7538e9546cb06ba2803ae49e130190ea46f942b&" alt="Thunderline Cup Series logo">
 
   <div class="eyebrow">Official league website · Season 1</div>
 
@@ -476,11 +430,11 @@ footer{
 
   <div class="stats">
 
-   <div class="stat"><strong>16</strong><span>Season races</span></div>
+   <div class="stat"><strong id="statRaces">16</strong><span>Season races</span></div>
 
-   <div class="stat"><strong>9</strong><span>Current drivers</span></div>
+   <div class="stat"><strong id="statDrivers">9</strong><span>Current drivers</span></div>
 
-   <div class="stat"><strong>5</strong><span>Teams</span></div>
+   <div class="stat"><strong id="statTeams">5</strong><span>Teams</span></div>
 
    <div class="stat"><strong>2026–27</strong><span>Season</span></div>
 
@@ -504,15 +458,15 @@ footer{
 
  <div class="next-race">
 
-  <div class="feature">
+  <div class="feature" id="nextRaceFeature">
 
    <span class="tag">Next event</span>
 
-   <h3>EchoPark Speedway</h3>
+   <h3 id="nextRaceName">Loading...</h3>
 
-   <div class="date">December 26, 2026 · Christmas Race</div>
+   <div class="date" id="nextRaceDate"></div>
 
-   <p class="muted">The Cup Series heads to EchoPark Speedway for the next round of the championship.</p>
+   <p class="muted" id="nextRaceLabel"></p>
 
    <button class="btn primary" onclick="showPage('events')">FULL EVENT SCHEDULE</button>
 
@@ -524,7 +478,7 @@ footer{
 
    <h3>One season.<br>One champion.</h3>
 
-   <p class="muted">Follow the points battle all the way to the Homestead championship race on March 19, 2027.</p>
+   <p class="muted">Follow the points battle all the way to the Homestead championship race on March 21, 2027.</p>
 
    <button class="btn" onclick="showPage('standings')">VIEW STANDINGS</button>
 
@@ -554,7 +508,11 @@ footer{
 
  </div>
 
- <div class="notice" style="margin-bottom:15px">Thunderline Cup Series · Season 1 schedule. Race results and event details will be added as the season progresses.</div>
+ <div class="notice" style="margin-bottom:15px">
+
+  All dates shown are the scheduled Sunday video upload dates.
+
+ </div>
 
  <div class="list" id="eventList"></div>
 
@@ -566,7 +524,7 @@ footer{
 
   <div><div class="eyebrow">The competitors</div><h2>Driver directory</h2></div>
 
-  <p>9 league drivers</p>
+  <p id="driverCount">9 league drivers</p>
 
  </div>
 
@@ -582,7 +540,7 @@ footer{
 
   <div><div class="eyebrow">The organizations</div><h2>Teams & organizations</h2></div>
 
-  <p>5 teams · Season 1</p>
+  <p id="teamCount">5 teams · Season 1</p>
 
  </div>
 
@@ -600,7 +558,7 @@ footer{
 
  </div>
 
- <div class="notice">Standings listed in the order supplied by the league.</div>
+ <div class="notice">Standings are automatically sorted by points. Edit the points in the website editor section.</div>
 
  <div class="table-wrap" style="margin-top:15px">
 
@@ -626,13 +584,13 @@ footer{
 
  </div>
 
- <div class="notice">Official results will appear here after each race.</div>
+ <div class="notice">Race results are displayed here once added to the website editor section.</div>
 
  <div class="table-wrap" style="margin-top:15px">
 
   <table>
 
-   <thead><tr><th>Event</th><th>Date</th><th>Winner</th><th>Results</th></tr></thead>
+   <thead><tr><th>Event</th><th>Date</th><th>Winner</th><th>Finishing order</th></tr></thead>
 
    <tbody id="resultRows"></tbody>
 
@@ -658,234 +616,459 @@ footer{
 
 <script>
 
+// =====================================================
 
-const races=[
+// THUNDERLINE WEBSITE EDITOR
 
-["Daytona","December 6, 2026"],
+// Change your schedule, drivers, teams, points and
 
-["Phoenix","December 13, 2026"],
+// race results in this section.
 
-["Martinsville","December 20, 2026"],
+// You normally do NOT need to edit anything below it.
 
-["EchoPark Speedway","December 27, 2026","Christmas Race"],
+// =====================================================
 
-["Bristol","January 3, 2027"],
+// 1. RACE SCHEDULE
 
-["Las Vegas","January 10, 2027"],
+// These are Sunday VIDEO UPLOAD dates.
 
-["Talladega","January 17, 2027"],
+const races = [
 
-["Kansas","January 24, 2027"],
+ {name:"Daytona",date:"December 6, 2026",iso:"2026-12-06"},
 
-["Charlotte","January 31, 2027"],
+ {name:"Phoenix",date:"December 13, 2026",iso:"2026-12-13"},
 
-["Pocono","February 7, 2027"],
+ {name:"Martinsville",date:"December 20, 2026",iso:"2026-12-20"},
 
-["Michigan","February 14, 2027"],
+ {name:"EchoPark Speedway",date:"December 27, 2026",iso:"2026-12-27",label:"Christmas Race"},
 
-["Indianapolis","February 21, 2027"],
+ {name:"Bristol",date:"January 3, 2027",iso:"2027-01-03"},
 
-["Watkins Glen","February 28, 2027"],
+ {name:"Las Vegas",date:"January 10, 2027",iso:"2027-01-10"},
 
-["Chicago Street Course","March 7, 2027"],
+ {name:"Talladega",date:"January 17, 2027",iso:"2027-01-17"},
 
-["Texas","March 14, 2027"],
+ {name:"Kansas",date:"January 24, 2027",iso:"2027-01-24"},
 
-["Homestead-Miami Speedway","March 21, 2027","Championship"]
+ {name:"Charlotte",date:"January 31, 2027",iso:"2027-01-31"},
 
-];
+ {name:"Pocono",date:"February 7, 2027",iso:"2027-02-07"},
 
-const teams=[
+ {name:"Michigan",date:"February 14, 2027",iso:"2027-02-14"},
 
-["Shamrock Motorsports","SMS",3],
+ {name:"Indianapolis",date:"February 21, 2027",iso:"2027-02-21"},
 
-["MK Motorsports","MKMS",2],
+ {name:"Watkins Glen",date:"February 28, 2027",iso:"2027-02-28"},
 
-["Fredbear Racing Sport","FBRS",1],
+ {name:"Chicago Street Course",date:"March 7, 2027",iso:"2027-03-07"},
 
-["Carbon Racing","CARBON",1],
+ {name:"Texas",date:"March 14, 2027",iso:"2027-03-14"},
 
-["Great Western Motorsports","GWMS",2]
-
-];
-
-const drivers=[
-
-["ShamrockTheRock","#73","Shamrock Motorsports","SMS"],
-
-["Goldie Gold","#38","Shamrock Motorsports","SMS"],
-
-["BufferBeam","#25","Shamrock Motorsports","SMS"],
-
-["Charles Prelle","#55","MK Motorsports","MKMS"],
-
-["MythicalXOne","#81","MK Motorsports","MKMS"],
-
-["Fredbear Frederico","#14","Fredbear Racing Sport","FBRS"],
-
-["Bean McQueen","#69","Carbon Racing","CARBON"],
-
-["Duck Collet","#8","Great Western Motorsports","GWMS"],
-
-["Helpe Fridge","#4","Great Western Motorsports","GWMS"]
+ {name:"Homestead-Miami Speedway",date:"March 21, 2027",iso:"2027-03-21",label:"Championship"}
 
 ];
 
-const standings=[
+// 2. TEAMS
 
-["MythicalXOne","MK Motorsports",590],
+const teams = [
 
-["Charles Prelle","MK Motorsports",580],
+ {name:"Shamrock Motorsports",short:"SMS"},
 
-["Fredbear Frederico","Fredbear Racing Sport",500],
+ {name:"MK Motorsports",short:"MKMS"},
 
-["ShamrockTheRock","Shamrock Motorsports",420],
+ {name:"Fredbear Racing Sport",short:"FBRS"},
 
-["Bean McQueen","Carbon Racing",420],
+ {name:"Carbon Racing",short:"CARBON"},
 
-["Duck Collet","Great Western Motorsports",380],
-
-["Helpe Fridge","Great Western Motorsports",250],
-
-["BufferBeam","Shamrock Motorsports",190],
-
-["Goldie Gold","Shamrock Motorsports",170]
+ {name:"Great Western Motorsports",short:"GWMS"}
 
 ];
+
+// 3. DRIVERS
+
+const drivers = [
+
+ {name:"ShamrockTheRock",number:"#73",team:"Shamrock Motorsports",code:"SMS"},
+
+ {name:"Goldie Gold",number:"#38",team:"Shamrock Motorsports",code:"SMS"},
+
+ {name:"BufferBeam",number:"#25",team:"Shamrock Motorsports",code:"SMS"},
+
+ {name:"Charles Prelle",number:"#55",team:"MK Motorsports",code:"MKMS"},
+
+ {name:"MythicalXOne",number:"#81",team:"MK Motorsports",code:"MKMS"},
+
+ {name:"Fredbear Frederico",number:"#14",team:"Fredbear Racing Sport",code:"FBRS"},
+
+ {name:"Bean McQueen",number:"#69",team:"Carbon Racing",code:"CARBON"},
+
+ {name:"Duck Collet",number:"#8",team:"Great Western Motorsports",code:"GWMS"},
+
+ {name:"Helpe Fridge",number:"#4",team:"Great Western Motorsports",code:"GWMS"}
+
+];
+
+// 4. CHAMPIONSHIP STANDINGS
+
+// Change points after races. The website sorts automatically.
+
+const standings = [
+
+ {name:"MythicalXOne",team:"MK Motorsports",points:590},
+
+ {name:"Charles Prelle",team:"MK Motorsports",points:580},
+
+ {name:"Fredbear Frederico",team:"Fredbear Racing Sport",points:500},
+
+ {name:"ShamrockTheRock",team:"Shamrock Motorsports",points:420},
+
+ {name:"Bean McQueen",team:"Carbon Racing",points:420},
+
+ {name:"Duck Collet",team:"Great Western Motorsports",points:380},
+
+ {name:"Helpe Fridge",team:"Great Western Motorsports",points:250},
+
+ {name:"BufferBeam",team:"Shamrock Motorsports",points:190},
+
+ {name:"Goldie Gold",team:"Shamrock Motorsports",points:170}
+
+];
+
+// 5. RACE RESULTS
+
+// Add each race here after its results are official.
+
+// Put drivers in finishing order: first place first.
+
+// Only Daytona has been entered so far.
+
+const raceResults = [
+
+ {
+
+  name:"Daytona",
+
+  winner:"ShamrockTheRock",
+
+  results:[
+
+   "ShamrockTheRock",
+
+   "Bean McQueen",
+
+   "Fredbear Frederico"
+
+  ]
+
+ }
+
+];
+
+// Example for adding another race:
+
+// {
+
+//   name:"Phoenix",
+
+//   winner:"Driver Name",
+
+//   results:["Driver Name","Second Place","Third Place"]
+
+// },
+
+// =====================================================
+
+// WEBSITE DISPLAY CODE
+
+// Do not edit below unless you are changing the design.
+
+// =====================================================
+
+function escapeHTML(value){
+
+ return String(value).replace(/[&<>"']/g,function(c){
+
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+
+ });
+
+}
 
 function showPage(id){
 
- document.querySelectorAll('.page').forEach(p=>
+ document.querySelectorAll(".page").forEach(p=>{
 
-  p.classList.toggle('active',p.id===id)
+  p.classList.toggle("active",p.id===id);
 
- );
+ });
 
- document.querySelectorAll('nav button').forEach(b=>
+ document.querySelectorAll("nav button").forEach(b=>{
 
-  b.classList.toggle('active',b.dataset.page===id)
+  b.classList.toggle("active",b.dataset.page===id);
 
- );
+ });
 
- document.getElementById('hero').style.display=
+ document.getElementById("hero").style.display=id==="home"?"block":"none";
 
-  id==='home'?'block':'none';
+ document.getElementById("nav").classList.remove("open");
 
- document.getElementById('nav').classList.remove('open');
-
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
 function toggleMenu(){
 
- document.getElementById('nav').classList.toggle('open');
+ document.getElementById("nav").classList.toggle("open");
+
+}
+
+function getResult(raceName){
+
+ return raceResults.find(r=>r.name===raceName);
+
+}
+
+function renderHome(){
+
+ document.getElementById("statRaces").textContent=races.length;
+
+ document.getElementById("statDrivers").textContent=drivers.length;
+
+ document.getElementById("statTeams").textContent=teams.length;
+
+ const today=new Date();
+
+ today.setHours(0,0,0,0);
+
+ const next=races.find(r=>{
+
+  const raceDate=new Date(r.iso+"T00:00:00");
+
+  return raceDate>=today;
+
+ });
+
+ const name=document.getElementById("nextRaceName");
+
+ const date=document.getElementById("nextRaceDate");
+
+ const label=document.getElementById("nextRaceLabel");
+
+ if(next){
+
+  name.textContent=next.name;
+
+  date.textContent=next.date;
+
+  label.textContent=next.label||"The next round of the championship.";
+
+ }else{
+
+  name.textContent="Season Complete";
+
+  date.textContent="All scheduled races have passed.";
+
+  label.textContent="Thank you for following Season 1!";
+
+ }
+
+ const upcoming=races.filter(r=>new Date(r.iso+"T00:00:00")>=today).slice(0,3);
+
+ document.getElementById("homeEvents").innerHTML=upcoming.length
+
+  ?upcoming.map((r)=>{
+
+    const index=races.indexOf(r);
+
+    return `<div class="rowitem">
+
+     <div>
+
+      <strong>${String(index+1).padStart(2,"0")} · ${escapeHTML(r.name)}</strong>
+
+      <small>${escapeHTML(r.date)} ${r.label?"· "+escapeHTML(r.label):""}</small>
+
+     </div>
+
+     <span class="tag">${index===15?"Championship":"Cup Series"}</span>
+
+    </div>`;
+
+   }).join("")
+
+  :'<div class="notice">The Season 1 schedule is complete.</div>';
 
 }
 
 function eventMarkup(r,i){
 
+ const result=getResult(r.name);
+
+ const status=result?"Results posted":"Upcoming";
+
  return `<div class="rowitem">
 
   <div>
 
-   <strong>${String(i+1).padStart(2,'0')} · ${r[0]}</strong>
+   <strong>${String(i+1).padStart(2,"0")} · ${escapeHTML(r.name)}</strong>
 
-   <small>${r[1]} ${r[2]?'· '+r[2]:''}</small>
+   <small>${escapeHTML(r.date)} ${r.label?"· "+escapeHTML(r.label):""}</small>
 
   </div>
 
-  <span class="tag">${i===15?'Championship':'Cup Series'}</span>
+  <span class="tag">${result?"Completed":(i===15?"Championship":"Cup Series")}</span>
 
  </div>`;
 
 }
 
-document.getElementById('eventList').innerHTML=
+function renderEvents(){
 
- races.map(eventMarkup).join('');
+ document.getElementById("eventList").innerHTML=
 
-document.getElementById('homeEvents').innerHTML=
-
- races.slice(3,6).map(eventMarkup).join('');
-
-document.getElementById('teamGrid').innerHTML=
-
- teams.map(t=>`
-
- <article class="card">
-
-  <span class="tag">${t[1]}</span>
-
-  <h3 style="margin-top:12px">${t[0]}</h3>
-
-  <p class="muted">${t[2]} drivers on the Season 1 roster</p>
-
- </article>
-
- `).join('');
-
-function renderDrivers(){
-
- const q=(document.getElementById('driverSearch').value||'').toLowerCase();
-
- document.getElementById('driverGrid').innerHTML=
-
- drivers.filter(d=>d.join(' ').toLowerCase().includes(q))
-
- .map(d=>`
-
-  <article class="card">
-
-   <span class="tag">${d[3]}</span>
-
-   <h3 style="margin-top:12px">${d[0]}</h3>
-
-   <p class="muted">Car number: ${d[1]}<br>Team: ${d[2]}</p>
-
-  </article>
-
- `).join('')||'<p class="muted">No drivers found.</p>';
+  races.map(eventMarkup).join("");
 
 }
 
-renderDrivers();
+function renderDrivers(){
 
-document.getElementById('standingRows').innerHTML=
+ const q=(document.getElementById("driverSearch").value||"").toLowerCase();
 
- standings.map((s,i)=>`
+ const filtered=drivers.filter(d=>
 
- <tr>
+  (d.name+" "+d.number+" "+d.team+" "+d.code).toLowerCase().includes(q)
 
-  <td>${i+1}</td>
+ );
 
-  <td>${s[0]}</td>
+ document.getElementById("driverGrid").innerHTML=
 
-  <td>${s[1]}</td>
+  filtered.map(d=>`
 
-  <td class="points">${s[2]}</td>
+   <article class="card">
 
- </tr>
+    <span class="tag">${escapeHTML(d.code)}</span>
 
- `).join('');
+    <h3 style="margin-top:12px">${escapeHTML(d.name)}</h3>
 
-document.getElementById('resultRows').innerHTML=
+    <p class="muted">Car number: ${escapeHTML(d.number)}<br>
 
- races.map(r=>`
+    Team: ${escapeHTML(d.team)}</p>
 
- <tr>
+   </article>
 
-  <td>${r[0]}</td>
+  `).join("")||'<p class="muted">No drivers found.</p>';
 
-  <td>${r[1]}</td>
+}
 
-  <td>Pending</td>
+function renderTeams(){
 
-  <td>Not posted</td>
+ document.getElementById("teamGrid").innerHTML=teams.map(t=>{
 
- </tr>
+  const members=drivers.filter(d=>d.team===t.name);
 
- `).join('');
+  return `
+
+   <article class="card">
+
+    <span class="tag">${escapeHTML(t.short)}</span>
+
+    <h3 style="margin-top:12px">${escapeHTML(t.name)}</h3>
+
+    <p class="muted">${members.length} drivers on the Season 1 roster</p>
+
+    <p>${members.map(d=>escapeHTML(d.number)+" · "+escapeHTML(d.name)).join("<br>")}</p>
+
+   </article>
+
+  `;
+
+ }).join("");
+
+}
+
+function renderStandings(){
+
+ const sorted=[...standings].sort((a,b)=>b.points-a.points);
+
+ document.getElementById("standingRows").innerHTML=sorted.map((s,i)=>`
+
+  <tr>
+
+   <td>${i+1}</td>
+
+   <td>${escapeHTML(s.name)}</td>
+
+   <td>${escapeHTML(s.team)}</td>
+
+   <td class="points">${escapeHTML(s.points)}</td>
+
+  </tr>
+
+ `).join("");
+
+}
+
+function renderResults(){
+
+ document.getElementById("resultRows").innerHTML=races.map(r=>{
+
+  const result=getResult(r.name);
+
+  if(!result){
+
+   return `<tr>
+
+    <td>${escapeHTML(r.name)}</td>
+
+    <td>${escapeHTML(r.date)}</td>
+
+    <td>Pending</td>
+
+    <td>Not posted</td>
+
+   </tr>`;
+
+  }
+
+  const order=result.results.map((name,i)=>
+
+   `${i+1}. ${escapeHTML(name)}`
+
+  ).join("<br>");
+
+  return `<tr>
+
+   <td>${escapeHTML(r.name)}</td>
+
+   <td>${escapeHTML(r.date)}</td>
+
+   <td><strong>${escapeHTML(result.winner)}</strong></td>
+
+   <td>${order}</td>
+
+  </tr>`;
+
+ }).join("");
+
+}
+
+function renderWebsite(){
+
+ renderHome();
+
+ renderEvents();
+
+ renderDrivers();
+
+ renderTeams();
+
+ renderStandings();
+
+ renderResults();
+
+}
+
+renderWebsite();
 
 </script>
 
