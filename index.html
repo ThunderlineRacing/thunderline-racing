@@ -1,132 +1,893 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101318">
-<meta name="description" content="Official home of Thunderline Racing League. Follow the Thunderline Cup Series schedule, drivers, teams, standings and race results.">
+
+<meta name="theme-color" content="#071a33">
+
+<meta name="description" content="Official home of Thunderline Racing League.">
+
 <title>Thunderline Racing League | Official Website</title>
+
 <style>
-:root{--bg:#0d1015;--panel:#151a22;--panel2:#1c232e;--line:#2b3442;--text:#f4f6f9;--muted:#a7b0bd;--red:#e52b3b;--red2:#b91f2d;--green:#75ef45}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(13,16,21,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.brand-mark{width:39px;height:39px;background:var(--red);display:grid;place-items:center;transform:skew(-9deg);font-weight:1000;font-size:19px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
-nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}nav button{background:transparent;border:0;color:var(--muted);padding:10px 11px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer}nav button:hover,nav button.active{background:var(--panel2);color:white}
-.menu-toggle{display:none;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:8px;padding:8px 12px}
-.hero{padding:65px 0 48px;background:linear-gradient(115deg,rgba(13,16,21,.98),rgba(13,16,21,.82)),repeating-linear-gradient(135deg,#252c36 0 2px,transparent 2px 12px);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2.2px;text-transform:uppercase}
-h1{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-2.5px;margin:13px 0 18px;text-transform:uppercase;max-width:780px}
-h1 span{color:var(--red)}.hero p{color:#c0c8d3;max-width:600px;font-size:16px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:12px 17px;border-radius:7px;font-weight:800;cursor:pointer}.btn.primary{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.12)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:35px}.stat{background:rgba(21,26,34,.88);border:1px solid var(--line);padding:15px;border-radius:9px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
-main{padding:36px 0 65px}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 20px}.section-head h2{font-size:27px;margin:3px 0 0;letter-spacing:-.6px}.section-head p{margin:0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px}.card h3{margin:0 0 6px;font-size:17px}.muted{color:var(--muted)}.tag{display:inline-block;background:#29212a;color:#ff9aa3;border:1px solid #55313a;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
-.next-race{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin:24px 0}.feature{background:linear-gradient(135deg,#202833,#141920);border:1px solid var(--line);border-radius:11px;padding:22px}.feature h3{font-size:28px;margin:10px 0 4px}.feature .date{font-size:13px;color:var(--muted)}
-.list{display:grid;gap:9px}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.rowitem strong{display:block}.rowitem small{color:var(--muted)}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:13px}th{color:#c3cbd6;background:#1b222c;text-transform:uppercase;font-size:10px;letter-spacing:1px}td{color:#e8ebef}tr:last-child td{border-bottom:0}
-.search{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:11px 13px;color:white;margin-bottom:15px}
-.notice{border:1px dashed #465264;background:#131922;border-radius:9px;padding:15px;color:var(--muted);font-size:13px}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.nav{padding:12px 0;align-items:flex-start}.menu-toggle{display:block}nav{display:none;position:absolute;left:0;right:0;top:64px;background:#10151c;border-bottom:1px solid var(--line);padding:10px 4%;}nav.open{display:grid;grid-template-columns:repeat(2,1fr)}nav button{text-align:left}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.next-race{grid-template-columns:1fr}.hero{padding:48px 0 35px}.section-head{align-items:flex-start;flex-direction:column}}
-@media(max-width:460px){.grid{grid-template-columns:1fr}.brand{font-size:13px}.brand small{font-size:8px}h1{letter-spacing:-1.5px}}
+
+:root{
+
+ --bg:#07111f;
+
+ --panel:#0e2035;
+
+ --panel2:#142b46;
+
+ --line:#234363;
+
+ --text:#f4f8ff;
+
+ --muted:#a9bdd2;
+
+ --blue:#1685ff;
+
+ --blue2:#0756b5;
+
+ --cyan:#55c8ff;
+
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+
+ margin:0;background:var(--bg);color:var(--text);
+
+ font-family:Arial,Helvetica,sans-serif;line-height:1.5
+
+}
+
+a{color:inherit;text-decoration:none}
+
+button{font:inherit}
+
+.wrap{width:min(1120px,92%);margin:auto}
+
+header{
+
+ position:sticky;top:0;z-index:10;
+
+ background:rgba(7,17,31,.97);
+
+ border-bottom:1px solid var(--line)
+
+}
+
+.nav{
+
+ min-height:76px;display:flex;align-items:center;
+
+ justify-content:space-between;gap:18px
+
+}
+
+.brand{
+
+ display:flex;align-items:center;gap:12px;
+
+ font-weight:900;letter-spacing:.7px
+
+}
+
+.brand img{
+
+ width:49px;height:49px;object-fit:contain;
+
+ border-radius:8px
+
+}
+
+.brand small{
+
+ display:block;color:var(--muted);
+
+ font-size:9px;letter-spacing:2px
+
+}
+
+nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+
+nav button{
+
+ background:transparent;border:0;color:var(--muted);
+
+ padding:10px 11px;border-radius:7px;
+
+ font-weight:700;font-size:13px;cursor:pointer
+
+}
+
+nav button:hover,nav button.active{
+
+ background:var(--panel2);color:white
+
+}
+
+.menu-toggle{
+
+ display:none;background:var(--panel2);
+
+ border:1px solid var(--line);color:white;
+
+ border-radius:8px;padding:8px 12px
+
+}
+
+.hero{
+
+ padding:58px 0 46px;
+
+ background:
+
+ radial-gradient(ellipse at 85% 20%,rgba(22,133,255,.25),transparent 42%),
+
+ linear-gradient(115deg,#07111f,#0b1b30);
+
+ border-bottom:1px solid var(--line)
+
+}
+
+.hero-brand{
+
+ width:min(220px,55%);height:100px;
+
+ object-fit:contain;object-position:left center;
+
+ margin-bottom:10px
+
+}
+
+.eyebrow{
+
+ color:var(--cyan);font-size:11px;
+
+ font-weight:900;letter-spacing:2.2px;
+
+ text-transform:uppercase
+
+}
+
+h1{
+
+ font-size:clamp(38px,7vw,76px);
+
+ line-height:.98;letter-spacing:-2.5px;
+
+ margin:13px 0 18px;text-transform:uppercase;
+
+ max-width:780px
+
+}
+
+h1 span{color:var(--blue)}
+
+.hero p{color:#c0d2e5;max-width:600px;font-size:16px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+.btn{
+
+ border:1px solid var(--line);background:var(--panel2);
+
+ color:white;padding:12px 17px;border-radius:7px;
+
+ font-weight:800;cursor:pointer
+
+}
+
+.btn.primary{background:var(--blue2);border-color:var(--blue)}
+
+.btn:hover{filter:brightness(1.15)}
+
+.stats{
+
+ display:grid;grid-template-columns:repeat(4,1fr);
+
+ gap:12px;margin-top:35px
+
+}
+
+.stat{
+
+ background:rgba(14,32,53,.9);
+
+ border:1px solid var(--line);
+
+ padding:15px;border-radius:9px
+
+}
+
+.stat strong{display:block;font-size:25px}
+
+.stat span{
+
+ color:var(--muted);font-size:11px;
+
+ text-transform:uppercase;letter-spacing:1px
+
+}
+
+main{padding:36px 0 65px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.section-head{
+
+ display:flex;align-items:end;justify-content:space-between;
+
+ gap:15px;margin:0 0 20px
+
+}
+
+.section-head h2{font-size:27px;margin:3px 0 0}
+
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.card{
+
+ background:var(--panel);border:1px solid var(--line);
+
+ border-radius:10px;padding:17px
+
+}
+
+.card h3{margin:0 0 6px;font-size:17px}
+
+.muted{color:var(--muted)}
+
+.tag{
+
+ display:inline-block;background:#102f50;color:#8bd5ff;
+
+ border:1px solid #245987;padding:4px 8px;
+
+ border-radius:5px;font-size:10px;font-weight:900;
+
+ letter-spacing:.8px;text-transform:uppercase
+
+}
+
+.next-race{
+
+ display:grid;grid-template-columns:1.3fr 1fr;
+
+ gap:15px;margin:24px 0
+
+}
+
+.feature{
+
+ background:linear-gradient(135deg,#142d49,#0d1c2e);
+
+ border:1px solid var(--line);border-radius:11px;padding:22px
+
+}
+
+.feature h3{font-size:28px;margin:10px 0 4px}
+
+.feature .date{font-size:13px;color:var(--muted)}
+
+.list{display:grid;gap:9px}
+
+.rowitem{
+
+ display:flex;justify-content:space-between;align-items:center;
+
+ gap:12px;background:var(--panel);
+
+ border:1px solid var(--line);border-radius:8px;
+
+ padding:12px 14px
+
+}
+
+.rowitem strong{display:block}
+
+.rowitem small{color:var(--muted)}
+
+.table-wrap{
+
+ overflow-x:auto;border:1px solid var(--line);
+
+ border-radius:9px;background:var(--panel)
+
+}
+
+table{border-collapse:collapse;width:100%;min-width:560px}
+
+th,td{
+
+ text-align:left;padding:13px 14px;
+
+ border-bottom:1px solid var(--line);font-size:13px
+
+}
+
+th{
+
+ color:#c3d8ed;background:#142b46;
+
+ text-transform:uppercase;font-size:10px;letter-spacing:1px
+
+}
+
+td{color:#e8f1fb}
+
+tr:last-child td{border-bottom:0}
+
+.points{font-weight:900;color:#72c8ff}
+
+.search{
+
+ width:100%;max-width:360px;background:var(--panel);
+
+ border:1px solid var(--line);border-radius:7px;
+
+ padding:11px 13px;color:white;margin-bottom:15px
+
+}
+
+.notice{
+
+ border:1px dashed #31577a;background:#0b1b2d;
+
+ border-radius:9px;padding:15px;color:var(--muted);
+
+ font-size:13px
+
+}
+
+footer{
+
+ border-top:1px solid var(--line);
+
+ padding:25px 0;color:var(--muted);font-size:12px
+
+}
+
+.footer-inner{
+
+ display:flex;justify-content:space-between;
+
+ gap:15px;flex-wrap:wrap
+
+}
+
+@media(max-width:760px){
+
+ .nav{padding:12px 0;align-items:flex-start}
+
+ .menu-toggle{display:block}
+
+ nav{
+
+  display:none;position:absolute;left:0;right:0;top:64px;
+
+  background:#09182a;border-bottom:1px solid var(--line);
+
+  padding:10px 4%
+
+ }
+
+ nav.open{display:grid;grid-template-columns:repeat(2,1fr)}
+
+ nav button{text-align:left}
+
+ .stats{grid-template-columns:repeat(2,1fr)}
+
+ .grid{grid-template-columns:1fr 1fr}
+
+ .next-race{grid-template-columns:1fr}
+
+ .hero{padding:42px 0 35px}
+
+ .section-head{align-items:flex-start;flex-direction:column}
+
+}
+
+@media(max-width:460px){
+
+ .grid{grid-template-columns:1fr}
+
+ .brand{font-size:13px}
+
+ .brand small{font-size:8px}
+
+ h1{letter-spacing:-1.5px}
+
+}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
+
  <div class="wrap nav">
-  <a class="brand" href="#" aria-label="Thunderline home" onclick="showPage('home');return false"><span class="brand-mark">TL</span><span>THUNDERLINE<small>RACING LEAGUE</small></span></a>
-  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰ MENU</button>
+
+  <a class="brand" href="#" onclick="showPage('home');return false">
+
+   <img src="https://cdn.discordapp.com/attachments/1228138310300598292/1585692513702781103/Untitled291_20261203144200.png?ex=6b2e96bc&is=6b2d453c&hm=b767318e4b05748cbef832d53aaead65f66580b88db846c006820cd93a8509f6" alt="Thunderline logo">
+
+   <span>THUNDERLINE<small>RACING LEAGUE</small></span>
+
+  </a>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰ MENU</button>
+
   <nav id="nav">
+
    <button class="active" data-page="home" onclick="showPage('home')">HOME</button>
+
    <button data-page="events" onclick="showPage('events')">EVENTS</button>
+
    <button data-page="drivers" onclick="showPage('drivers')">DRIVERS</button>
+
    <button data-page="teams" onclick="showPage('teams')">TEAMS</button>
+
    <button data-page="standings" onclick="showPage('standings')">STANDINGS</button>
+
    <button data-page="results" onclick="showPage('results')">RESULTS</button>
+
   </nav>
+
  </div>
+
 </header>
+
 <section class="hero" id="hero">
+
  <div class="wrap">
+
+  <img class="hero-brand" src="https://cdn.discordapp.com/attachments/1228138310300598292/1585692513702781103/Untitled291_20261203144200.png?ex=6b2e96bc&is=6b2d453c&hm=b767318e4b05748cbef832d53aaead65f66580b88db846c006820cd93a8509f6" alt="Thunderline logo">
+
   <div class="eyebrow">Official league website · Season 1</div>
+
   <h1>Every lap.<br><span>Every battle.</span><br>One champion.</h1>
+
   <p>Welcome to Thunderline Racing League, home of the Thunderline Cup Series. Follow the schedule, meet the drivers, and keep up with the championship chase.</p>
-  <div class="actions"><button class="btn primary" onclick="showPage('events')">VIEW THE SCHEDULE →</button><button class="btn" onclick="showPage('standings')">CHAMPIONSHIP STANDINGS</button></div>
+
+  <div class="actions">
+
+   <button class="btn primary" onclick="showPage('events')">VIEW THE SCHEDULE →</button>
+
+   <button class="btn" onclick="showPage('standings')">CHAMPIONSHIP STANDINGS</button>
+
+  </div>
+
   <div class="stats">
+
    <div class="stat"><strong>16</strong><span>Season races</span></div>
-   <div class="stat"><strong>8</strong><span>Current drivers</span></div>
-   <div class="stat"><strong>1</strong><span>Championship</span></div>
+
+   <div class="stat"><strong>9</strong><span>Current drivers</span></div>
+
+   <div class="stat"><strong>5</strong><span>Teams</span></div>
+
    <div class="stat"><strong>2026–27</strong><span>Season</span></div>
+
   </div>
+
  </div>
+
 </section>
+
 <main class="wrap">
- <section class="page active" id="home">
-  <div class="section-head"><div><div class="eyebrow">The latest</div><h2>League headquarters</h2></div><p>Thunderline Cup Series · Season 1</p></div>
-  <div class="next-race">
-   <div class="feature"><span class="tag">Next event</span><h3>EchoPark Speedway</h3><div class="date">December 26, 2026 · Christmas Race</div><p class="muted">The Cup Series heads to EchoPark Speedway for the next round of the championship.</p><button class="btn primary" onclick="showPage('events')">FULL EVENT SCHEDULE</button></div>
-   <div class="feature"><div class="eyebrow">The championship</div><h3>One season.<br>One champion.</h3><p class="muted">Follow the points battle all the way to the Homestead championship race on March 19, 2027.</p><button class="btn" onclick="showPage('standings')">VIEW STANDINGS</button></div>
+
+<section class="page active" id="home">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">The latest</div><h2>League headquarters</h2></div>
+
+  <p>Thunderline Cup Series · Season 1</p>
+
+ </div>
+
+ <div class="next-race">
+
+  <div class="feature">
+
+   <span class="tag">Next event</span>
+
+   <h3>EchoPark Speedway</h3>
+
+   <div class="date">December 26, 2026 · Christmas Race</div>
+
+   <p class="muted">The Cup Series heads to EchoPark Speedway for the next round of the championship.</p>
+
+   <button class="btn primary" onclick="showPage('events')">FULL EVENT SCHEDULE</button>
+
   </div>
-  <div class="section-head"><div><div class="eyebrow">On the calendar</div><h2>Upcoming events</h2></div><button class="btn" onclick="showPage('events')">ALL EVENTS →</button></div>
-  <div class="list" id="homeEvents"></div>
- </section>
- <section class="page" id="events">
-  <div class="section-head"><div><div class="eyebrow">Season 1</div><h2>Event schedule</h2></div><p>Thunderline Cup Series</p></div>
-  <div class="notice" style="margin-bottom:15px">Dates below follow the latest Season 1 schedule provided for the league. Race results and event details can be added as the season progresses.</div>
-  <div class="list" id="eventList"></div>
- </section>
- <section class="page" id="drivers">
-  <div class="section-head"><div><div class="eyebrow">The competitors</div><h2>Driver directory</h2></div><p>8 league drivers</p></div>
-  <input class="search" id="driverSearch" placeholder="Search drivers or teams..." oninput="renderDrivers()" aria-label="Search drivers">
-  <div class="grid" id="driverGrid"></div>
- </section>
- <section class="page" id="teams">
-  <div class="section-head"><div><div class="eyebrow">The organizations</div><h2>Teams & organizations</h2></div><p>Season 1 roster</p></div>
-  <div class="grid" id="teamGrid"></div>
- </section>
- <section class="page" id="standings">
-  <div class="section-head"><div><div class="eyebrow">Championship chase</div><h2>Driver standings</h2></div><p>Points update after official results</p></div>
-  <div class="notice">Standings will be updated when race results and the league's points system are entered. No points have been invented.</div>
-  <div class="table-wrap" style="margin-top:15px"><table><thead><tr><th>Pos.</th><th>Driver</th><th>Team</th><th>Points</th><th>Wins</th></tr></thead><tbody id="standingRows"></tbody></table></div>
- </section>
- <section class="page" id="results">
-  <div class="section-head"><div><div class="eyebrow">Race day records</div><h2>Race results</h2></div><p>Official finishing order</p></div>
-  <div class="notice">Official results will appear here after each race. Add the finishing order, winner, and points once each event is complete.</div>
-  <div class="table-wrap" style="margin-top:15px"><table><thead><tr><th>Event</th><th>Date</th><th>Winner</th><th>Results</th></tr></thead><tbody id="resultRows"></tbody></table></div>
- </section>
+
+  <div class="feature">
+
+   <div class="eyebrow">The championship</div>
+
+   <h3>One season.<br>One champion.</h3>
+
+   <p class="muted">Follow the points battle all the way to the Homestead championship race on March 19, 2027.</p>
+
+   <button class="btn" onclick="showPage('standings')">VIEW STANDINGS</button>
+
+  </div>
+
+ </div>
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">On the calendar</div><h2>Upcoming events</h2></div>
+
+  <button class="btn" onclick="showPage('events')">ALL EVENTS →</button>
+
+ </div>
+
+ <div class="list" id="homeEvents"></div>
+
+</section>
+
+<section class="page" id="events">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">Season 1</div><h2>Event schedule</h2></div>
+
+  <p>Thunderline Cup Series</p>
+
+ </div>
+
+ <div class="notice" style="margin-bottom:15px">Thunderline Cup Series · Season 1 schedule. Race results and event details can be added as the season progresses.</div>
+
+ <div class="list" id="eventList"></div>
+
+</section>
+
+<section class="page" id="drivers">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">The competitors</div><h2>Driver directory</h2></div>
+
+  <p>9 league drivers</p>
+
+ </div>
+
+ <input class="search" id="driverSearch" placeholder="Search drivers or teams..." oninput="renderDrivers()" aria-label="Search drivers">
+
+ <div class="grid" id="driverGrid"></div>
+
+</section>
+
+<section class="page" id="teams">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">The organizations</div><h2>Teams & organizations</h2></div>
+
+  <p>5 teams · Season 1</p>
+
+ </div>
+
+ <div class="grid" id="teamGrid"></div>
+
+</section>
+
+<section class="page" id="standings">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">Championship chase</div><h2>Driver standings</h2></div>
+
+  <p>Current championship points</p>
+
+ </div>
+
+ <div class="notice">Standings listed in the order supplied by the league.</div>
+
+ <div class="table-wrap" style="margin-top:15px">
+
+  <table>
+
+   <thead><tr><th>Pos.</th><th>Driver</th><th>Team</th><th>Points</th></tr></thead>
+
+   <tbody id="standingRows"></tbody>
+
+  </table>
+
+ </div>
+
+</section>
+
+<section class="page" id="results">
+
+ <div class="section-head">
+
+  <div><div class="eyebrow">Race day records</div><h2>Race results</h2></div>
+
+  <p>Official finishing order</p>
+
+ </div>
+
+ <div class="notice">Official results will appear here after each race. Add the finishing order and winner once each event is complete.</div>
+
+ <div class="table-wrap" style="margin-top:15px">
+
+  <table>
+
+   <thead><tr><th>Event</th><th>Date</th><th>Winner</th><th>Results</th></tr></thead>
+
+   <tbody id="resultRows"></tbody>
+
+  </table>
+
+ </div>
+
+</section>
+
 </main>
-<footer><div class="wrap footer-inner"><span><strong>THUNDERLINE RACING LEAGUE</strong> · Official website</span><span>Unofficial fan-created racing league. Not affiliated with NASCAR.</span></div></footer>
+
+<footer>
+
+ <div class="wrap footer-inner">
+
+  <span><strong>THUNDERLINE RACING LEAGUE</strong> · Official website</span>
+
+  <span>Unofficial fan-created racing league. Not affiliated with NASCAR.</span>
+
+ </div>
+
+</footer>
+
 <script>
+
 const races=[
-["Daytona","December 6, 2026"],["Phoenix","December 13, 2026"],["Martinsville","December 20, 2026"],["EchoPark Speedway","December 27, 2026","Christmas Race"],["Bristol","January 3, 2027"],["Las Vegas","January 10, 2027"],["Talladega","January 17, 2027"],["Kansas","January 24, 2027"],["Charlotte","January 31, 2027"],["Pocono","February 7, 2027"],["Michigan","February 14, 2027"],["Indianapolis","February 21, 2027"],["Watkins Glen","February 28, 2027"],["Chicago Street Course","March 7, 2027"],["Texas","March 14, 2027"],["Homestead-Miami Speedway","March 21, 2027","Championship"]];
-const teams=[["Shamrock Motorsports","3 drivers"],["MK","2 drivers"],["Western","2 drivers"],["Fredbear","1 driver"],["Carbon Racers","1 driver"]];
-const drivers=[
-["ShamrockTheRock","#73","Shamrock Motorsports"],["Driver profile coming soon","38","Shamrock Motorsports"],["Driver profile coming soon","#25","Shamrock Motorsports"],
-["Driver profile coming soon","TBA","MK"],["Driver profile coming soon","TBA","MK"],
-["Driver profile coming soon","TBA","Western"],["Driver profile coming soon","TBA","Western"],
-["Driver profile coming soon","#14","Fredbear"],["Driver profile coming soon","TBA","Carbon Racers"]
+
+["Daytona","December 5, 2026"],
+
+["Phoenix","December 12, 2026"],
+
+["Martinsville","December 18, 2026"],
+
+["EchoPark Speedway","December 26, 2026","Christmas Race"],
+
+["Bristol","January 1, 2027"],
+
+["Las Vegas","January 8, 2027"],
+
+["Talladega","January 15, 2027"],
+
+["Kansas","January 22, 2027"],
+
+["Charlotte","January 29, 2027"],
+
+["Pocono","February 5, 2027"],
+
+["Michigan","February 12, 2027"],
+
+["Indianapolis","February 19, 2027"],
+
+["Watkins Glen","February 26, 2027"],
+
+["Chicago Street Course","March 5, 2027"],
+
+["Texas","March 12, 2027"],
+
+["Homestead-Miami Speedway","March 19, 2027","Championship"]
+
 ];
+
+const teams=[
+
+["Shamrock Motorsports","SMS",3],
+
+["MK Motorsports","MKMS",2],
+
+["Fredbear Racing Sport","FBRS",1],
+
+["Carbon Racing","CARBON",1],
+
+["Great Western Motorsports","GWMS",2]
+
+];
+
+const drivers=[
+
+["ShamrockTheRock","#73","Shamrock Motorsports","SMS"],
+
+["Goldie Gold","#38","Shamrock Motorsports","SMS"],
+
+["BufferBeam","#25","Shamrock Motorsports","SMS"],
+
+["Charles Prelle","#55","MK Motorsports","MKMS"],
+
+["MythicalXOne","#81","MK Motorsports","MKMS"],
+
+["Fredbear Frederico","#14","Fredbear Racing Sport","FBRS"],
+
+["Bean McQueen","#69","Carbon Racing","CARBON"],
+
+["Duck Collet","#8","Great Western Motorsports","GWMS"],
+
+["Helpe Fridge","#4","Great Western Motorsports","GWMS"]
+
+];
+
+const standings=[
+
+["MythicalXOne","MK Motorsports",590],
+
+["Charles Prelle","MK Motorsports",580],
+
+["Fredbear Frederico","Fredbear Racing Sport",500],
+
+["ShamrockTheRock","Shamrock Motorsports",420],
+
+["Bean McQueen","Carbon Racing",420],
+
+["Duck Collet","Great Western Motorsports",380],
+
+["Helpe Fridge","Great Western Motorsports",250],
+
+["BufferBeam","Shamrock Motorsports",190],
+
+["Goldie Gold","Shamrock Motorsports",170]
+
+];
+
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- document.getElementById('hero').style.display=id==='home'?'block':'none';
+
+ document.querySelectorAll('.page').forEach(p=>
+
+  p.classList.toggle('active',p.id===id)
+
+ );
+
+ document.querySelectorAll('nav button').forEach(b=>
+
+  b.classList.toggle('active',b.dataset.page===id)
+
+ );
+
+ document.getElementById('hero').style.display=
+
+  id==='home'?'block':'none';
+
  document.getElementById('nav').classList.remove('open');
+
  window.scrollTo({top:0,behavior:'smooth'});
+
 }
-function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
-function eventMarkup(r,i){return `<div class="rowitem"><div><strong>${String(i+1).padStart(2,'0')} · ${r[0]}</strong><small>${r[1]} ${r[2]?'· '+r[2]:''}</small></div><span class="tag">${i===15?'Championship': 'Cup Series'}</span></div>`}
-document.getElementById('eventList').innerHTML=races.map(eventMarkup).join('');
-document.getElementById('homeEvents').innerHTML=races.slice(3,6).map(eventMarkup).join('');
-document.getElementById('teamGrid').innerHTML=teams.map(t=>`<article class="card"><span class="tag">Cup Series team</span><h3 style="margin-top:12px">${t[0]}</h3><p class="muted">${t[1]} on the Season 1 roster</p></article>`).join('');
+
+function toggleMenu(){
+
+ document.getElementById('nav').classList.toggle('open');
+
+}
+
+function eventMarkup(r,i){
+
+ return `<div class="rowitem">
+
+  <div>
+
+   <strong>${String(i+1).padStart(2,'0')} · ${r[0]}</strong>
+
+   <small>${r[1]} ${r[2]?'· '+r[2]:''}</small>
+
+  </div>
+
+  <span class="tag">${i===15?'Championship':'Cup Series'}</span>
+
+ </div>`;
+
+}
+
+document.getElementById('eventList').innerHTML=
+
+ races.map(eventMarkup).join('');
+
+document.getElementById('homeEvents').innerHTML=
+
+ races.slice(3,6).map(eventMarkup).join('');
+
+document.getElementById('teamGrid').innerHTML=
+
+ teams.map(t=>`
+
+ <article class="card">
+
+  <span class="tag">${t[1]}</span>
+
+  <h3 style="margin-top:12px">${t[0]}</h3>
+
+  <p class="muted">${t[2]} drivers on the Season 1 roster</p>
+
+ </article>
+
+ `).join('');
+
 function renderDrivers(){
+
  const q=(document.getElementById('driverSearch').value||'').toLowerCase();
- document.getElementById('driverGrid').innerHTML=drivers.filter(d=>d.join(' ').toLowerCase().includes(q)).map((d,i)=>`<article class="card"><span class="tag">Driver #${i+1}</span><h3 style="margin-top:12px">${d[0]}</h3><p class="muted">Car number: ${d[1]}<br>Team: ${d[2]}</p><p class="muted" style="font-size:12px">Wins: — · Top 5s: — · Top 10s: —</p></article>`).join('')||'<p class="muted">No drivers found.</p>';
+
+ document.getElementById('driverGrid').innerHTML=
+
+ drivers.filter(d=>d.join(' ').toLowerCase().includes(q))
+
+ .map(d=>`
+
+  <article class="card">
+
+   <span class="tag">${d[3]}</span>
+
+   <h3 style="margin-top:12px">${d[0]}</h3>
+
+   <p class="muted">Car number: ${d[1]}<br>Team: ${d[2]}</p>
+
+  </article>
+
+ `).join('')||'<p class="muted">No drivers found.</p>';
+
 }
+
 renderDrivers();
-document.getElementById('standingRows').innerHTML=drivers.map((d,i)=>`<tr><td>${i+1}</td><td>${d[0]}</td><td>${d[2]}</td><td>—</td><td>—</td></tr>`).join('');
-document.getElementById('resultRows').innerHTML=races.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>Pending</td><td>Not posted</td></tr>`).join('');
+
+document.getElementById('standingRows').innerHTML=
+
+ standings.map((s,i)=>`
+
+ <tr>
+
+  <td>${i+1}</td>
+
+  <td>${s[0]}</td>
+
+  <td>${s[1]}</td>
+
+  <td class="points">${s[2]}</td>
+
+ </tr>
+
+ `).join('');
+
+document.getElementById('resultRows').innerHTML=
+
+ races.map(r=>`
+
+ <tr>
+
+  <td>${r[0]}</td>
+
+  <td>${r[1]}</td>
+
+  <td>Pending</td>
+
+  <td>Not posted</td>
+
+ </tr>
+
+ `).join('');
+
 </script>
+
 </body>
+
 </html>
