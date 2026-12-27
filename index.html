@@ -856,13 +856,12 @@ function renderHome(){
 
  today.setHours(0,0,0,0);
 
- const next=races.find(r=>{
-
+const next=races.find(r=>{
+  const result=getResult(r.name);
   const raceDate=new Date(r.iso+"T00:00:00");
 
-  return raceDate>=today;
-
- });
+  return raceDate>=today && !result;
+});
 
  const name=document.getElementById("nextRaceName");
 
@@ -888,7 +887,10 @@ function renderHome(){
 
  }
 
- const upcoming=races.filter(r=>new Date(r.iso+"T00:00:00")>=today).slice(0,3);
+const upcoming=races.filter(r=>{
+  const result=getResult(r.name);
+  return r.iso && new Date(r.iso+"T00:00:00")>=today && !result;
+}).slice(0,3);
 
  document.getElementById("homeEvents").innerHTML=upcoming.length
 
